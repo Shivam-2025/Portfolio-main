@@ -31,6 +31,10 @@ const josefinSans = Josefin_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
+  ),
   title: "Shivam Yadav — Software Engineer | Creative Engineer",
   description:
     "Award-worthy portfolio of Shivam Yadav — Software Engineer crafting premium digital experiences with React, Next.js, Three.js, and cutting-edge technology.",
@@ -50,12 +54,21 @@ export const metadata: Metadata = {
       "Crafting premium digital experiences with clean code and bold design.",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/sy.svg",
+        width: 800,
+        height: 800,
+        alt: "Shivam Yadav Logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Shivam Yadav — Software Engineer",
     description:
       "Crafting premium digital experiences with clean code and bold design.",
+    images: ["/sy.svg"],
   },
   icons: {
     icon: "/sy.svg",
