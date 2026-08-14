@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Dark Background Radial Glow -->
+    <radialGradient id="sy-bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="60%" stop-color="#0A0A0C"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+
+    <!-- Vibrant Ember Gradient for 'S' -->
+    <linearGradient id="ember-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FC6B2F"/>
+      <stop offset="45%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#A02A22"/>
+    </linearGradient>
+
+    <!-- Metallic Platinum Gradient for 'Y' -->
+    <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E8E8EA"/>
+      <stop offset="100%" stop-color="#9E9EA2"/>
+    </linearGradient>
+
+    <!-- Soft Glow Filter -->
+    <filter id="ember-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Drop Shadow for Depth -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Squircle Container -->
+  <rect width="512" height="512" rx="112" fill="url(#sy-bg)"/>
+  <rect width="500" height="500" x="6" y="6" rx="106" fill="none" stroke="url(#ember-grad)" stroke-width="2.5" stroke-opacity="0.35"/>
+
+  <!-- Subtle Ambient Dash Circle -->
+  <circle cx="256" cy="256" r="200" fill="none" stroke="url(#ember-grad)" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.2"/>
+
+  <!-- SY MONOGRAM GROUP -->
+  <g filter="url(#shadow)">
+    <!-- LETTER S (Left Letter - Ember Gradient) -->
+    <path d="M 220 155
+             C 150 155, 120 190, 120 225
+             C 120 268, 160 278, 215 288
+             C 275 298, 225 385, 140 385
+             C 118 385, 102 378, 92 368"
+          fill="none"
+          stroke="url(#ember-grad)"
+          stroke-width="32"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#ember-glow)"/>
+
+    <!-- LETTER Y (Right Letter - Prominent Long Stem) -->
+    <!-- Continuous Stem & Left Arm: (285,155) -> (355,230) -> (355,385) -->
+    <path d="M 285 155 L 355 230 L 355 385"
+          fill="none"
+          stroke="url(#silver-grad)"
+          stroke-width="32"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Right Arm: (425,155) -> (355,230) -->
+    <path d="M 425 155 L 355 230"
+          fill="none"
+          stroke="url(#silver-grad)"
+          stroke-width="32"
+          stroke-linecap="round"/>
+
+    <!-- Ember Glow Dots on S -->
+    <circle cx="220" cy="155" r="9" fill="#FC6B2F" filter="url(#ember-glow)"/>
+    <circle cx="92" cy="368" r="9" fill="#FC6B2F" filter="url(#ember-glow)"/>
+  </g>
+</svg>
